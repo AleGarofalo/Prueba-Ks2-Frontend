@@ -1,50 +1,98 @@
-# React + TypeScript + Vite
+# Real Estate Management Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación frontend para la gestión de usuarios y ventas de inmuebles.  
+Desarrollada con **React**, **TypeScript**, **Vite** y **Tailwind CSS**.
 
-Currently, two official plugins are available:
+Este proyecto se conecta al backend mediante API REST y permite autenticación, visualización de métricas, administración de usuarios y gestión de ventas inmobiliarias.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+# Tecnologías utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router DOM
+- Axios
 
-- Configure the top-level `parserOptions` property like this:
+---
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+# Funcionalidades
+
+## Autenticación
+
+- Inicio de sesión
+- Registro de usuarios
+- Almacenamiento de token JWT
+- Rutas protegidas
+- Cierre de sesión
+
+## Dashboard
+
+- Total de usuarios
+- Total de ventas registradas
+- Total de inmuebles disponibles
+
+## Módulo de Usuarios
+
+- Listar usuarios
+- Ver detalle
+- Crear usuario
+- Editar usuario
+- Eliminar usuario
+- Modal de confirmación personalizado
+
+## Módulo de Inmuebles
+
+- Listar ventas
+- Filtrar por estado
+- Ver detalle
+- Crear venta
+- Editar venta
+- Eliminar venta
+- Modal de confirmación personalizado
+
+---
+
+# Estructura del proyecto
+
+```txt
+src/
+│── components/
+│   └── ui/
+│
+│── layouts/
+│
+│── pages/
+│
+│── routes/
+│
+│── services/
+│
+│── types/
+│   ├── user/
+│   └── house/
+│
+│── App.tsx
+│── main.tsx
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Instalación y ejecución
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+1. Clonar el repositorio
+   git clone URL_DEL_REPOSITORIO
+2. Entrar en la carpeta del proyecto
+   cd frontend
+3. Instalar dependencias
+   npm install
+4. Crear archivo de variables de entorno
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+Crear archivo .env en la raíz del proyecto:
+
+VITE_API_URL=http://localhost:3000/api 5. Ejecutar proyecto en desarrollo
+npm run dev
+
+La aplicación abrirá en:
+
+http://localhost:5173
